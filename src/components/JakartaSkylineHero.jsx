@@ -2,19 +2,19 @@ import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, FileText, Layers } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
-const VoxelCity3D = lazy(() => import('./VoxelCity3D'));
+const VoxelJoglo3D = lazy(() => import('./VoxelJoglo3D'));
 
 export default function JakartaSkylineHero({ reducedMotion, ready = true }) {
   return (
     <section
       id="top"
       className="hero"
-      aria-label="Introduction and Voxel Jakarta Skyline"
+      aria-label="Introduction and voxel Joglo house"
     >
       <div className="hero-sky" aria-hidden="true" />
       <div className="hero-stage">
         <Suspense fallback={null}>
-          <VoxelCity3D reducedMotion={reducedMotion} />
+          <VoxelJoglo3D reducedMotion={reducedMotion} />
         </Suspense>
         <img className="hero-avatar" src="/roblox-avatar.png" alt="" aria-hidden="true" width="720" height="720" />
       </div>

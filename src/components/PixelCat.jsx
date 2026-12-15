@@ -1,4 +1,4 @@
-// Voxel cat mascot: 14×12 pixel art with a darker extrusion layer behind it.
+// Voxel black cat mascot (green eyes): 14×12 pixel art with a green extrusion layer.
 const ART = [
   '.KK........KK.',
   'KOOK......KOOK',
@@ -13,7 +13,7 @@ const ART = [
   '.KOOOOKKOOOOK.',
   '..KKKKKKKKKK..',
 ];
-const COLORS = { K: '#1d2b53', O: '#ffb03b', D: '#e8762a', P: '#ff7eb6', W: '#ffffff', E: '#1d2b53' };
+const COLORS = { K: '#000000', O: '#1c1c1c', D: '#2e2e2e', P: '#24db70', W: '#24db70', E: '#000000' };
 const EYE_ROWS = [6, 7];
 
 const pixels = [];
@@ -34,7 +34,7 @@ export default function PixelCat({ size = 30, className = '' }) {
       aria-hidden="true"
     >
       {/* extrusion (voxel depth) */}
-      <g transform="translate(1 1)" fill="#a8461f">
+      <g transform="translate(1 1)" fill="#158443">
         {pixels.map((p) => (
           <rect key={`s${p.x}-${p.y}`} x={p.x} y={p.y} width="1" height="1" />
         ))}
