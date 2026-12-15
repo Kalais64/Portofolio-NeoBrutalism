@@ -10,7 +10,7 @@ export default function CreativeSection({ reducedMotion }) {
     <section id="creative" className="section" aria-labelledby="creative-heading">
       <div className="container">
         <SectionHeader
-          num="04 // CREATIVE — EVENT & PHOTOGRAPHY"
+          num="03 // CREATIVE — EVENT & PHOTOGRAPHY"
           id="creative-heading"
           title="Visual Direction & Large-Scale Operations."
           desc="Beyond code and 3D worlds, I lead event production and photography teams. Swipe through the shots below, or flip open the full creative portfolio."

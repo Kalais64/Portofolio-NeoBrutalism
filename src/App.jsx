@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
 import JakartaSkylineHero from './components/JakartaSkylineHero';
-import ImpactSection from './components/ImpactSection';
 import RobloxWorldsSection from './components/RobloxWorldsSection';
 import EngineeringSection from './components/EngineeringSection';
 import CreativeSection from './components/CreativeSection';
@@ -44,7 +43,6 @@ export default function App() {
 
       <main id="main-content">
         <JakartaSkylineHero reducedMotion={reducedMotion} ready={!loading} />
-        <ImpactSection reducedMotion={reducedMotion} />
         <RobloxWorldsSection reducedMotion={reducedMotion} />
         <EngineeringSection reducedMotion={reducedMotion} />
         <CreativeSection reducedMotion={reducedMotion} />

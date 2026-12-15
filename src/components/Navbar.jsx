@@ -5,7 +5,6 @@ import { PROFILE } from '../data/portfolioData';
 import PixelCat from './PixelCat';
 
 const LINKS = [
-  { id: 'proof', label: 'Proof' },
   { id: 'worlds', label: 'Worlds' },
   { id: 'engineering', label: 'Engineering' },
   { id: 'creative', label: 'Creative' },

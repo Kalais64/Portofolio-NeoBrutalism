@@ -14,7 +14,7 @@ export default function EngineeringSection({ reducedMotion }) {
     <section id="engineering" className="section" aria-labelledby="engineering-heading">
       <div className="container">
         <SectionHeader
-          num="03 // SOFTWARE, FULL-STACK & ERP"
+          num="02 // SOFTWARE, FULL-STACK & ERP"
           id="engineering-heading"
           title="Systems Engineering & Enterprise Delivery."
           desc="Information Systems (Epicor, SAP, Odoo) meets full-stack mobile & web execution. Tap a project for the full story and source."

@@ -24,7 +24,7 @@ export default function RobloxWorldsSection({ reducedMotion }) {
     <section id="worlds" className="section dark-band" aria-labelledby="worlds-heading">
       <div className="container">
         <SectionHeader
-          num="02 // ROBLOX WORLDS & MAP ARCHITECTURE"
+          num="01 // ROBLOX WORLDS & MAP ARCHITECTURE"
           id="worlds-heading"
           title="Environments Built to Play & Perform."
           desc="Commercial releases, branded events, and horror/tycoon builds. Tap any world to see what I built."

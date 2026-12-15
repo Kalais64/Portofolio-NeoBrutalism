@@ -15,51 +15,6 @@ export const PROFILE = {
   portfolioPdfUrl: '/docs/Kalas_Yuoko_Portfolio.pdf',
 };
 
-export const PROOF_METRICS = [
-  {
-    value: '2.71M+',
-    raw: '2,719,400+',
-    label: 'Combined Roblox Visits',
-    detail: 'Across shipped commercial experiences at Losi Studio & OnBlox Studios',
-    accent: 'amber',
-  },
-  {
-    value: '3.93',
-    raw: '3.93 / 4.00',
-    label: 'Information Systems GPA',
-    detail: 'President University — ERP & Epicor, BPR, DBMS, System Analysis',
-    accent: 'cobalt',
-  },
-  {
-    value: '90%',
-    raw: '-90% Friction',
-    label: 'Miscommunication Reduced',
-    detail: 'Led 6+ dev team as Project Leader at PT Jababeka Tbk (full SDLC)',
-    accent: 'emerald',
-  },
-  {
-    value: '120+',
-    raw: '120+ Personnel',
-    label: 'Creative Team Directed',
-    detail: 'Chairperson at Shutter Photography — +40% efficiency, -15% overhead',
-    accent: 'amber',
-  },
-  {
-    value: '15+',
-    raw: '15+ Developers',
-    label: 'Tech Division Led',
-    detail: 'Head of Technical Development @ President Univ. Roblox Dev (-35% latency)',
-    accent: 'cobalt',
-  },
-  {
-    value: '40%',
-    raw: '-40% Onboarding',
-    label: 'Faster ERP Field Adoption',
-    detail: 'Full Stack Developer @ Waresys ERP Mobile (Flutter + Firebase, -30% entry time)',
-    accent: 'emerald',
-  },
-];
-
 export const ROBLOX_WORLDS = [
   {
     id: 'PRJ-01',
@@ -286,16 +241,20 @@ export const GALLERY_CATEGORIES = [
   { key: 'event', label: 'Event', caption: "L'Oréal Corporate Event" },
   { key: 'concert', label: 'Concert', caption: 'Concert & Live Stage' },
   { key: 'automotive', label: 'Automotive', caption: 'Automotive Show' },
-  { key: 'pageant', label: 'Putri Indonesia', caption: 'Putri Indonesia 2025' },
-  { key: 'product', label: 'Product', caption: 'Product Photography' },
   { key: 'street', label: 'Street & Nature', caption: 'Street & Nature' },
 ];
 
-const GALLERY_COUNTS = { event: 6, concert: 7, automotive: 7, pageant: 3, product: 4, street: 6 };
+// Landscape photos only (portrait shots were removed).
+const GALLERY_FILES = {
+  event: [1, 2, 3, 4, 5, 6],
+  concert: [1, 2, 3, 4],
+  automotive: [6],
+  street: [1, 5],
+};
 
-export const GALLERY = Object.entries(GALLERY_COUNTS).flatMap(([category, count]) =>
-  Array.from({ length: count }, (_, i) => {
-    const file = `${category}-${String(i + 1).padStart(2, '0')}.jpg`;
+export const GALLERY = Object.entries(GALLERY_FILES).flatMap(([category, nums]) =>
+  nums.map((n) => {
+    const file = `${category}-${String(n).padStart(2, '0')}.jpg`;
     return { category, src: `/gallery/${file}`, thumb: `/gallery/thumbs/${file}` };
   })
 );

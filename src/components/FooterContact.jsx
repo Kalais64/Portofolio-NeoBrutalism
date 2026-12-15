@@ -17,7 +17,7 @@ export default function FooterContact() {
           transition={{ type: 'spring', stiffness: 200, damping: 24 }}
         >
           <div>
-            <div className="section-num">05 // CONTACT</div>
+            <div className="section-num">04 // CONTACT</div>
             <h2>Let’s work together.</h2>
             <p>Open for internships, Roblox map commissions, full-stack projects, and creative collaborations.</p>
           </div>
