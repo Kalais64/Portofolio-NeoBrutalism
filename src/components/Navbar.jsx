@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { FileDown, Menu, Sparkles, X } from 'lucide-react';
+import { FileDown, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import PixelCat from './PixelCat';
 
@@ -11,7 +11,7 @@ const LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ reducedMotion, onToggleMotion }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -70,17 +70,6 @@ export default function Navbar({ reducedMotion, onToggleMotion }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className="motion-btn"
-            onClick={onToggleMotion}
-            aria-pressed={!reducedMotion}
-            title="Toggle animations for accessibility"
-          >
-            <Sparkles size={13} aria-hidden="true" />
-            <span>{reducedMotion ? 'Motion: Off' : 'Motion: On'}</span>
-          </button>
-
           <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="nav-cta">
             <FileDown size={14} aria-hidden="true" />
             <span>CV PDF</span>
