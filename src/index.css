@@ -1622,13 +1622,6 @@ body { background-color: var(--cream); color: var(--ink); }
 
 @media (max-width: 960px) {
   .hero-content { order: 1; }
-  .voxel-city-3d {
-    order: 2;
-    position: relative;
-    inset: auto;
-    height: clamp(300px, 80vw, 460px);
-    margin-top: -12px;
-  }
   .hero-telemetry { order: 3; }
   .hero-fade { display: none; }
 }
@@ -1652,4 +1645,39 @@ body { background-color: var(--cream); color: var(--ink); }
 
 @media (max-width: 960px) {
   .hero-fade { display: none; }
+}
+
+/* Roblox avatar standing in the hero city (background layer) */
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-avatar {
+  position: absolute;
+  z-index: 1;
+  right: -3%;
+  bottom: 50px;
+  height: min(64%, 580px);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(0.78) saturate(0.82) drop-shadow(0 0 30px rgba(255, 176, 102, 0.4));
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
+@media (max-width: 960px) {
+  .hero-stage {
+    order: 2;
+    position: relative;
+    inset: auto;
+    height: clamp(300px, 80vw, 460px);
+    margin-top: -12px;
+  }
+  .hero-avatar {
+    right: -8%;
+    bottom: 0;
+    height: 72%;
+  }
 }

@@ -12,9 +12,12 @@ export default function JakartaSkylineHero({ reducedMotion }) {
       aria-label="Introduction and Voxel Jakarta Skyline"
     >
       <div className="hero-sky" aria-hidden="true" />
-      <Suspense fallback={null}>
-        <VoxelCity3D reducedMotion={reducedMotion} />
-      </Suspense>
+      <div className="hero-stage">
+        <Suspense fallback={null}>
+          <VoxelCity3D reducedMotion={reducedMotion} />
+        </Suspense>
+        <img className="hero-avatar" src="/roblox-avatar.png" alt="" aria-hidden="true" width="720" height="720" />
+      </div>
       <div className="hero-fade" aria-hidden="true" />
 
       <div className="container hero-content">
