@@ -1123,3 +1123,270 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .voxel-cube { transition: none; }
 }
+
+@property --d {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 6px;
+}
+
+/* =========================================================
+   Voxel UI system — every button & card is a block.
+   Front face = the element; ::before = top face, ::after = side face.
+   Extrusion goes up-right, matching the voxel skyline.
+   ========================================================= */
+.btn-primary,
+.btn-secondary,
+.nav-cta,
+.motion-btn,
+.filter-btn,
+.loader-skip,
+.proof-card,
+.world-card,
+.eng-card,
+.creative-slot,
+.creative-banner,
+.creative-stat,
+.pipeline-box,
+.contact-card {
+  --d: 6px;
+  --vx-top: #2c3d61;
+  --vx-side: #0b1325;
+  position: relative;
+  border-radius: 0 !important;
+  margin-top: var(--d);
+  margin-right: var(--d);
+  transition: transform 0.12s ease-out, --d 0.12s ease-out, background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary::before,
+.btn-secondary::before,
+.nav-cta::before,
+.motion-btn::before,
+.filter-btn::before,
+.loader-skip::before,
+.proof-card::before,
+.world-card::before,
+.eng-card::before,
+.creative-slot::before,
+.creative-banner::before,
+.creative-stat::before,
+.pipeline-box::before,
+.contact-card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  width: calc(100% + 2px);
+  height: var(--d);
+  margin-bottom: 1px;
+  background: var(--vx-top);
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+  pointer-events: none;
+  transition: height 0.12s ease-out;
+}
+
+.btn-primary::after,
+.btn-secondary::after,
+.nav-cta::after,
+.motion-btn::after,
+.filter-btn::after,
+.loader-skip::after,
+.proof-card::after,
+.world-card::after,
+.eng-card::after,
+.creative-slot::after,
+.creative-banner::after,
+.creative-stat::after,
+.pipeline-box::after,
+.contact-card::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: -1px;
+  width: var(--d);
+  height: calc(100% + 2px);
+  margin-left: 1px;
+  background: var(--vx-side);
+  transform: skewY(-45deg);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: width 0.12s ease-out;
+}
+
+/* Bigger blocks for cards */
+.proof-card,
+.world-card,
+.eng-card,
+.creative-slot,
+.creative-banner,
+.pipeline-box,
+.contact-card {
+  --d: 12px;
+}
+
+/* Hover = block lifts (deeper extrusion); press = block pushes in */
+.btn-primary:hover,
+.btn-secondary:hover,
+.nav-cta:hover,
+.motion-btn:hover,
+.filter-btn:hover,
+.loader-skip:hover {
+  --d: 9px;
+  transform: translate(-3px, 3px);
+  box-shadow: none;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.nav-cta:active,
+.motion-btn:active,
+.filter-btn:active,
+.loader-skip:active {
+  --d: 2px;
+  transform: translate(4px, -4px);
+}
+
+.proof-card:hover,
+.world-card:hover,
+.eng-card:hover,
+.creative-slot:hover,
+.pipeline-box:hover {
+  --d: 18px;
+  transform: translate(-6px, 6px);
+  box-shadow: none;
+}
+
+/* Face colors per surface */
+.btn-primary,
+.nav-cta,
+.filter-btn.active {
+  --vx-top: #fde68a;
+  --vx-side: #b45309;
+  border: 2px solid #070b12;
+}
+
+.btn-secondary,
+.motion-btn,
+.filter-btn,
+.loader-skip {
+  --vx-top: #334766;
+  --vx-side: #0a1120;
+  background: #18233a;
+  border: 2px solid #3b4d6e;
+}
+
+.btn-secondary:hover,
+.motion-btn:hover,
+.filter-btn:hover,
+.loader-skip:hover {
+  background: #1f2d4a;
+  border-color: var(--amber);
+}
+
+.world-card,
+.pipeline-box,
+.creative-banner,
+.contact-card {
+  --vx-top: #2c3d61;
+  --vx-side: #070d1a;
+  border: 2px solid #2c3d61;
+}
+
+.world-card:hover {
+  border-color: var(--amber);
+  --vx-top: #f59e0b;
+  --vx-side: #92400e;
+}
+
+.creative-stat {
+  --vx-top: #3b4d6e;
+  --vx-side: #0f172a;
+  background: #1b2740;
+  border: 2px solid #3b4d6e;
+}
+
+.proof-card,
+.eng-card,
+.creative-slot {
+  --vx-top: #e3ddcf;
+  --vx-side: #a8a191;
+  border: 2px solid var(--ink-primary);
+}
+
+.proof-card.amber { --vx-top: #fcd34d; --vx-side: #b45309; }
+.proof-card.cobalt { --vx-top: #93c5fd; --vx-side: #1e3a8a; }
+.proof-card.emerald { --vx-top: #6ee7b7; --vx-side: #065f46; }
+
+.proof-card:hover,
+.eng-card:hover,
+.creative-slot:hover {
+  border-color: var(--ink-primary);
+}
+
+/* World card keeps its image clipped, but the block faces must stay visible */
+.world-card {
+  overflow: visible;
+}
+
+.world-media {
+  border-bottom: 2px solid #2c3d61;
+}
+
+/* Small tokens go square + pixel-bordered */
+.badge,
+.chip,
+.stat-pill,
+.slot-status,
+.hero-eyebrow,
+.world-role {
+  border-radius: 0 !important;
+}
+
+.chip,
+.slot-status {
+  border: 2px solid currentColor;
+  box-shadow: 3px -3px 0 currentColor;
+  margin: 3px 3px 0 0;
+}
+
+.stat-pill,
+.badge {
+  box-shadow: 3px -3px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Loader bar becomes a row of voxels */
+.loader-bar-track,
+.loader-bar-fill {
+  border-radius: 0 !important;
+}
+
+.loader-bar-track {
+  height: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.loader-bar-fill {
+  background: repeating-linear-gradient(90deg, var(--amber) 0 10px, transparent 10px 12px);
+}
+
+.live-dot {
+  border-radius: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .nav-cta:hover,
+  .motion-btn:hover,
+  .filter-btn:hover,
+  .loader-skip:hover,
+  .proof-card:hover,
+  .world-card:hover,
+  .eng-card:hover,
+  .creative-slot:hover,
+  .pipeline-box:hover {
+    transform: none;
+  }
+}
