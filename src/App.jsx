@@ -43,7 +43,7 @@ export default function App() {
       />
 
       <main id="main-content">
-        <JakartaSkylineHero reducedMotion={reducedMotion} />
+        <JakartaSkylineHero reducedMotion={reducedMotion} ready={!loading} />
         <ImpactSection reducedMotion={reducedMotion} />
         <RobloxWorldsSection reducedMotion={reducedMotion} />
         <EngineeringSection reducedMotion={reducedMotion} />

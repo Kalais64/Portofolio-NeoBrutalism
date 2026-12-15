@@ -1,37 +1,34 @@
 import { motion } from 'framer-motion';
 import { PROOF_METRICS } from '../data/portfolioData';
+import SectionHeader from './SectionHeader';
 
 export default function ImpactSection({ reducedMotion }) {
   return (
     <section id="proof" className="section" aria-labelledby="proof-heading">
       <div className="container">
-        <div className="section-header">
-          <div>
-            <div className="section-num">01 // VERIFIED IMPACT</div>
-            <h2 id="proof-heading" className="section-title">
-              Built for Scale, Measured in Numbers.
-            </h2>
-          </div>
-          <p className="section-desc">
-            Every project—from 2.3M-visit Roblox worlds to mobile ERP apps and 120-person creative operations—is
-            tracked by concrete performance and delivery outcomes.
-          </p>
-        </div>
+        <SectionHeader
+          num="01 // VERIFIED IMPACT"
+          id="proof-heading"
+          title="Built for Scale, Measured in Numbers."
+          desc="Every project—from 2.3M-visit Roblox worlds to mobile ERP apps and 120-person creative operations—is tracked by concrete performance and delivery outcomes."
+        />
 
         <div className="proof-grid">
           {PROOF_METRICS.map((item, idx) => (
-            <motion.article
+            <motion.div
               key={item.label}
-              className={`proof-card ${item.accent}`}
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="card-wrap"
+              initial={reducedMotion ? false : { opacity: 0, y: 36, scale: 0.92 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 22, delay: (idx % 3) * 0.07 }}
             >
-              <div className="proof-value">{item.value}</div>
-              <div className="proof-label">{item.label}</div>
-              <p className="proof-detail">{item.detail}</p>
-            </motion.article>
+              <article className={`proof-card ${item.accent}`}>
+                <div className="proof-value">{item.value}</div>
+                <div className="proof-label">{item.label}</div>
+                <p className="proof-detail">{item.detail}</p>
+              </article>
+            </motion.div>
           ))}
         </div>
       </div>

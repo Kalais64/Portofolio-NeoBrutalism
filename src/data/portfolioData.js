@@ -211,7 +211,9 @@ export const ROBLOX_WORLDS = [
 
 export const ENGINEERING_PROJECTS = [
   {
+    id: 'ENG-01',
     org: 'Waresys ERP Mobile',
+    sourceUrl: 'https://github.com/Kalais64/WARESYS',
     role: 'Full Stack Developer',
     period: 'Aug 2024 – May 2025',
     location: 'Cikarang, Indonesia',
@@ -224,6 +226,7 @@ export const ENGINEERING_PROJECTS = [
     ],
   },
   {
+    id: 'ENG-02',
     org: 'PT Jababeka Tbk',
     role: 'Project Leader (System Development)',
     period: 'Aug 2025 – Feb 2026',
@@ -237,6 +240,7 @@ export const ENGINEERING_PROJECTS = [
     ],
   },
   {
+    id: 'ENG-03',
     org: 'Apple Swift Student Challenge',
     role: 'iOS Developer (Project-Based)',
     period: 'Feb 2026 – Mar 2026',
@@ -249,6 +253,7 @@ export const ENGINEERING_PROJECTS = [
     ],
   },
   {
+    id: 'ENG-04',
     org: 'President University',
     role: 'Lead Developer — Campus Waste Sorting Simulation',
     period: '2025',
@@ -273,35 +278,32 @@ export const CREATIVE_HIGHLIGHTS = {
     { value: '+50%', label: 'Faster Field Decisions' },
     { value: '-15%', label: 'Event Overhead Costs' },
   ],
-  slots: [
-    {
-      id: 'CR-01',
-      tag: 'EVENT DIRECTION',
-      title: 'Large-Scale Campus & Community Events',
-      description:
-        'End-to-end creative direction, crew scheduling, SOP standardization, and strategic vendor budgeting across 120+ personnel.',
-      status: 'Ready for Event Media Upload',
-      accent: 'amber',
-    },
-    {
-      id: 'CR-02',
-      tag: 'PHOTOGRAPHY',
-      title: 'Editorial, Stage & Documentary Photography',
-      description:
-        'Visual storytelling, low-light event coverage, architectural framing, and color-graded post-production workflows.',
-      status: 'Ready for Gallery Upload',
-      accent: 'cobalt',
-    },
-    {
-      id: 'CR-03',
-      tag: 'VIRTUAL EVENTS',
-      title: 'Hybrid & Roblox Live Showcases',
-      description:
-        'Bridging physical event direction with virtual venues — Coldiac Land concerts, AHQUOTE LAND gatherings, and campus showcases.',
-      status: 'Live in OnBlox Portfolio',
-      accent: 'emerald',
-    },
-  ],
+};
+
+// Gallery — drop new photos in /public/gallery (+ a small copy in /public/gallery/thumbs)
+// and add a line here. Categories drive the filter tabs.
+export const GALLERY_CATEGORIES = [
+  { key: 'event', label: 'Event', caption: "L'Oréal Corporate Event" },
+  { key: 'concert', label: 'Concert', caption: 'Concert & Live Stage' },
+  { key: 'automotive', label: 'Automotive', caption: 'Automotive Show' },
+  { key: 'pageant', label: 'Putri Indonesia', caption: 'Putri Indonesia 2025' },
+  { key: 'product', label: 'Product', caption: 'Product Photography' },
+  { key: 'street', label: 'Street & Nature', caption: 'Street & Nature' },
+];
+
+const GALLERY_COUNTS = { event: 6, concert: 7, automotive: 7, pageant: 3, product: 4, street: 6 };
+
+export const GALLERY = Object.entries(GALLERY_COUNTS).flatMap(([category, count]) =>
+  Array.from({ length: count }, (_, i) => {
+    const file = `${category}-${String(i + 1).padStart(2, '0')}.jpg`;
+    return { category, src: `/gallery/${file}`, thumb: `/gallery/thumbs/${file}` };
+  })
+);
+
+// Creative portfolio deck (pages rendered from the photography portfolio PDF)
+export const CREATIVE_PORTFOLIO = {
+  title: 'Photography & Creative Portfolio',
+  pages: Array.from({ length: 14 }, (_, i) => `/creative-portfolio/page-${String(i + 1).padStart(2, '0')}.jpg`),
 };
 
 export const TECHNICAL_PIPELINE = {
