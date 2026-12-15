@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, FileText, Layers } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import VoxelSkyline from './VoxelSkyline';
 
 export default function JakartaSkylineHero({ reducedMotion }) {
   const heroRef = useRef(null);
@@ -34,7 +35,7 @@ export default function JakartaSkylineHero({ reducedMotion }) {
       ref={heroRef}
       className="hero"
       onMouseMove={handleMouseMove}
-      aria-label="Introduction and Jakarta Skyline"
+      aria-label="Introduction and Voxel Jakarta Skyline"
     >
       <div className="hero-grid-bg" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
@@ -101,104 +102,19 @@ export default function JakartaSkylineHero({ reducedMotion }) {
         </motion.div>
       </div>
 
-      {/* Grand Jakarta Skyline — Lightweight Multi-Layer Architectural SVG */}
+      {/* Voxel Jakarta Skyline — 3 parallax layers of block-built towers */}
       <div className="skyline-stage" aria-hidden="true">
-        {/* Layer 1: Far Horizon + Monas Silhouette + Distant Towers */}
         <motion.div className="skyline-layer" style={{ y: farY, x: farX }}>
-          <svg className="skyline-svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <linearGradient id="farGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1e293b" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#0b1220" stopOpacity="0.95" />
-              </linearGradient>
-            </defs>
-            {/* Subtle Monas Monument on left-center horizon */}
-            <g fill="#1e293b" opacity="0.72">
-              <polygon points="392,360 400,205 404,205 412,360" />
-              <rect x="386" y="328" width="32" height="32" />
-              <polygon points="398,205 402,190 406,205" fill="#f59e0b" opacity="0.85" />
-            </g>
-            {/* Far background skyline */}
-            <path
-              d="M0 360 V250 H55 V215 H95 V260 H145 V195 H198 V255 H250 V220 H315 V265 H455 V185 H515 V235 H585 V165 H640 V240 H735 V175 H795 V230 H880 V190 H945 V250 H1025 V178 H1085 V245 H1175 V205 H1245 V255 H1335 V210 H1440 V360 Z"
-              fill="url(#farGrad)"
-            />
-          </svg>
+          <VoxelSkyline layer="far" animate={!reducedMotion} baseDelay={0.1} />
         </motion.div>
-
-        {/* Layer 2: Mid SCBD / Thamrin Iconic Skyscrapers */}
         <motion.div className="skyline-layer" style={{ y: midY, x: midX }}>
-          <svg className="skyline-svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <linearGradient id="midTower" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#17233a" />
-                <stop offset="100%" stopColor="#090e1a" />
-              </linearGradient>
-              <pattern id="winGridAmber" width="12" height="14" patternUnits="userSpaceOnUse">
-                <rect x="2" y="3" width="5" height="6" fill="#fbbf24" opacity="0.22" />
-              </pattern>
-              <pattern id="winGridBlue" width="10" height="12" patternUnits="userSpaceOnUse">
-                <rect x="2" y="3" width="4" height="5" fill="#60a5fa" opacity="0.2" />
-              </pattern>
-            </defs>
-
-            {/* Left SCBD Cluster */}
-            <rect x="90" y="150" width="76" height="210" fill="url(#midTower)" stroke="rgba(148,163,184,0.18)" />
-            <rect x="98" y="162" width="60" height="180" fill="url(#winGridBlue)" />
-
-            {/* Wisma 46 Iconic Nib Tower */}
-            <path d="M235 360 V135 L270 72 L305 135 V360 Z" fill="url(#midTower)" stroke="rgba(245,158,11,0.32)" strokeWidth="1.2" />
-            <line x1="270" y1="42" x2="270" y2="72" stroke="#f59e0b" strokeWidth="1.5" />
-            <circle cx="270" cy="42" r="2.6" fill="#ef4444" className="beacon-pulse" />
-            <rect x="247" y="148" width="46" height="190" fill="url(#winGridAmber)" />
-
-            {/* Center-Left Grand Supertall (Autograph / Thamrin Nine inspired) */}
-            <rect x="520" y="64" width="96" height="296" fill="url(#midTower)" stroke="rgba(245,158,11,0.38)" strokeWidth="1.4" />
-            <rect x="536" y="42" width="64" height="22" fill="#131e33" stroke="rgba(245,158,11,0.4)" />
-            <line x1="568" y1="12" x2="568" y2="42" stroke="#fbbf24" strokeWidth="2" />
-            <circle cx="568" cy="12" r="3" fill="#ef4444" className="beacon-pulse" />
-            <rect x="532" y="78" width="72" height="260" fill="url(#winGridAmber)" />
-
-            {/* Treasury Tower inspired stepped skyscraper */}
-            <path d="M845 360 V110 H870 V84 H922 V110 H948 V360 Z" fill="url(#midTower)" stroke="rgba(96,165,250,0.32)" strokeWidth="1.2" />
-            <rect x="860" y="122" width="72" height="220" fill="url(#winGridBlue)" />
-
-            {/* Gama Tower inspired diagonal crown */}
-            <path d="M1070 360 V106 L1158 70 V360 Z" fill="url(#midTower)" stroke="rgba(245,158,11,0.35)" strokeWidth="1.3" />
-            <line x1="1158" y1="44" x2="1158" y2="70" stroke="#f59e0b" strokeWidth="1.5" />
-            <circle cx="1158" cy="44" r="2.6" fill="#ef4444" className="beacon-pulse" />
-            <rect x="1084" y="122" width="60" height="218" fill="url(#winGridAmber)" />
-
-            {/* Far Right Tower */}
-            <rect x="1260" y="142" width="92" height="218" fill="url(#midTower)" stroke="rgba(148,163,184,0.22)" />
-            <rect x="1272" y="156" width="68" height="190" fill="url(#winGridBlue)" />
-          </svg>
+          <VoxelSkyline layer="mid" animate={!reducedMotion} baseDelay={0.25} />
         </motion.div>
-
-        {/* Layer 3: Foreground Grand Framing Towers + Jakarta Traffic Light Trails */}
         <motion.div className="skyline-layer" style={{ y: nearY, x: nearX }}>
-          <svg className="skyline-svg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <linearGradient id="nearTower" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0f172a" />
-                <stop offset="100%" stopColor="#05080f" />
-              </linearGradient>
-            </defs>
-            {/* Foreground framing silhouettes */}
-            <rect x="-10" y="190" width="94" height="170" fill="url(#nearTower)" stroke="rgba(245,158,11,0.22)" />
-            <rect x="365" y="195" width="84" height="165" fill="url(#nearTower)" stroke="rgba(148,163,184,0.16)" />
-            <rect x="665" y="156" width="112" height="204" fill="url(#nearTower)" stroke="rgba(245,158,11,0.3)" />
-            {/* Glowing architectural vertical accent fins on hero centerpiece tower */}
-            <line x1="686" y1="168" x2="686" y2="348" stroke="rgba(245,158,11,0.45)" strokeWidth="1.2" />
-            <line x1="721" y1="168" x2="721" y2="348" stroke="rgba(59,130,246,0.45)" strokeWidth="1.2" />
-            <line x1="756" y1="168" x2="756" y2="348" stroke="rgba(245,158,11,0.45)" strokeWidth="1.2" />
-
-            <rect x="975" y="210" width="76" height="150" fill="url(#nearTower)" stroke="rgba(148,163,184,0.15)" />
-            <rect x="1365" y="180" width="90" height="180" fill="url(#nearTower)" stroke="rgba(245,158,11,0.2)" />
-
-            {/* Subtle Sudirman arterial light trails at the base */}
-            <line x1="0" y1="344" x2="1440" y2="344" stroke="rgba(245,158,11,0.65)" strokeWidth="2" className="traffic-line" />
-            <line x1="0" y1="352" x2="1440" y2="352" stroke="rgba(59,130,246,0.55)" strokeWidth="1.5" className="traffic-line reverse" />
+          <VoxelSkyline layer="near" animate={!reducedMotion} baseDelay={0.4} />
+          <svg className="skyline-svg voxel-road" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+            <line x1="0" y1="346" x2="1440" y2="346" stroke="rgba(245,158,11,0.75)" strokeWidth="4" strokeDasharray="12 12" className="traffic-line" />
+            <line x1="0" y1="354" x2="1440" y2="354" stroke="rgba(59,130,246,0.65)" strokeWidth="4" strokeDasharray="12 12" className="traffic-line reverse" />
           </svg>
         </motion.div>
       </div>

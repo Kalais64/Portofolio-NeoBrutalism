@@ -2,6 +2,18 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROFILE } from '../data/portfolioData';
 
+// Voxel towers that stack block by block as the loader fills.
+const S = 14;
+const D = 7;
+const HEIGHTS = [3, 5, 8, 6, 4];
+const CUBES = [];
+const maxH = Math.max(...HEIGHTS);
+for (let r = 0; r < maxH; r++) {
+  HEIGHTS.forEach((h, col) => {
+    if (r < h) CUBES.push({ x: 40 + col * (S + 20), y: 142 - (r + 1) * S, gold: col === 2 && r === h - 1 });
+  });
+}
+
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
@@ -45,74 +57,19 @@ export default function LoadingScreen({ onComplete }) {
       </div>
 
       <div className="loader-center">
-        <svg
-          className="loader-towers"
-          viewBox="0 0 240 150"
-          fill="none"
-          aria-hidden="true"
-        >
-          {/* Baseline */}
+        <svg className="loader-towers" viewBox="0 0 240 150" fill="none" aria-hidden="true">
           <line x1="12" y1="142" x2="228" y2="142" stroke="rgba(148,163,184,0.35)" strokeWidth="1" />
-          {/* Rising Jakarta Skyline Wireframe */}
-          <motion.rect
-            x="28"
-            y="78"
-            width="24"
-            height="64"
-            stroke="#64748b"
-            strokeWidth="1.2"
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            style={{ transformOrigin: '40px 142px' }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-          />
-          {/* Wisma 46 inspired nib tower */}
-          <motion.path
-            d="M64 142 V54 L76 30 L88 54 V142 Z"
-            stroke="#94a3b8"
-            strokeWidth="1.3"
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            style={{ transformOrigin: '76px 142px' }}
-            transition={{ duration: 0.75, delay: 0.12 }}
-          />
-          {/* Center Grand Spire (Autograph / Thamrin Nine inspired) */}
-          <motion.g
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            style={{ transformOrigin: '120px 142px' }}
-            transition={{ duration: 0.9, delay: 0.18 }}
-          >
-            <rect x="102" y="28" width="36" height="114" stroke="#f59e0b" strokeWidth="1.6" fill="rgba(245,158,11,0.06)" />
-            <line x1="120" y1="8" x2="120" y2="28" stroke="#f59e0b" strokeWidth="1.6" />
-            <circle cx="120" cy="8" r="2.2" fill="#ef4444" />
-            <line x1="110" y1="44" x2="130" y2="44" stroke="rgba(245,158,11,0.4)" strokeWidth="1" />
-            <line x1="110" y1="62" x2="130" y2="62" stroke="rgba(245,158,11,0.4)" strokeWidth="1" />
-            <line x1="110" y1="80" x2="130" y2="80" stroke="rgba(245,158,11,0.4)" strokeWidth="1" />
-            <line x1="110" y1="98" x2="130" y2="98" stroke="rgba(245,158,11,0.4)" strokeWidth="1" />
-          </motion.g>
-          {/* Gama Tower inspired diagonal top */}
-          <motion.path
-            d="M150 142 V48 L178 36 V142 Z"
-            stroke="#3b82f6"
-            strokeWidth="1.3"
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            style={{ transformOrigin: '164px 142px' }}
-            transition={{ duration: 0.8, delay: 0.22 }}
-          />
-          <motion.rect
-            x="188"
-            y="70"
-            width="24"
-            height="72"
-            stroke="#64748b"
-            strokeWidth="1.2"
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            style={{ transformOrigin: '200px 142px' }}
-            transition={{ duration: 0.65, delay: 0.28 }}
-          />
+          {CUBES.map((c, i) => {
+            const placed = progress >= ((i + 1) / CUBES.length) * 96;
+            const { x, y } = c;
+            return (
+              <g key={i} className={`voxel-cube${placed ? '' : ' pending'}`}>
+                <rect x={x} y={y} width={S} height={S} fill={c.gold ? '#f59e0b' : '#3b4a63'} stroke="rgba(0,0,0,0.4)" />
+                <polygon points={`${x},${y} ${x + D},${y - D} ${x + S + D},${y - D} ${x + S},${y}`} fill={c.gold ? '#fde68a' : '#64748b'} />
+                <polygon points={`${x + S},${y} ${x + S + D},${y - D} ${x + S + D},${y + S - D} ${x + S},${y + S}`} fill={c.gold ? '#b45309' : '#1e293b'} />
+              </g>
+            );
+          })}
         </svg>
 
         <div className="loader-percent mono">{String(progress).padStart(2, '0')}%</div>
@@ -123,7 +80,7 @@ export default function LoadingScreen({ onComplete }) {
 
         <div className="loader-caption mono">
           {progress < 45
-            ? 'ELEVATING JAKARTA SKYLINE...'
+            ? 'PLACING VOXELS...'
             : progress < 85
             ? 'LOADING WORLDS & ENGINEERING SPECS...'
             : 'READY'}
