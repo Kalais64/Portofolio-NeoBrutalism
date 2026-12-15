@@ -1,47 +1,60 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import './Navbar.css';
+import { useEffect, useState } from 'react';
+import { FileDown, Sparkles } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
-const Navbar = () => {
+export default function Navbar({ reducedMotion, onToggleMotion }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <motion.header
-      className={`navbar ${scrolled ? 'scrolled' : ''}`}
-      initial={{ y: -100, x: '-50%' }}
-      animate={{ y: 0, x: '-50%' }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="nav-container">
-        <div className="nav-logo">
-          <span className="logo-text b-border b-shadow" style={{ padding: '0.25rem 0.75rem', backgroundColor: 'var(--accent-yellow)', display: 'inline-block' }}>PORTO</span>
-        </div>
-        <nav className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#project">Project</a>
-          <a href="#about">About Me</a>
-        </nav>
-        <motion.a
-          href="#about"
-          className="b-button yellow nav-cta"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Hire Me
-        </motion.a>
-      </div>
-    </motion.header>
-  );
-};
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container navbar-inner">
+        <a href="#top" className="brand" aria-label="Kalas Yuoko Home">
+          <span className="brand-mark" aria-hidden="true">
+            KY
+          </span>
+          <span>KALAS YUOKO</span>
+        </a>
 
-export default Navbar;
+        <nav aria-label="Primary Navigation">
+          <ul className="nav-links">
+            <li><a href="#proof">01 Proof</a></li>
+            <li><a href="#worlds">02 Worlds</a></li>
+            <li><a href="#engineering">03 Engineering</a></li>
+            <li><a href="#creative">04 Creative</a></li>
+            <li><a href="#contact">05 Contact</a></li>
+          </ul>
+        </nav>
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="motion-btn"
+            onClick={onToggleMotion}
+            aria-pressed={!reducedMotion}
+            title="Toggle animations for accessibility"
+          >
+            <Sparkles size={13} aria-hidden="true" />
+            <span>{reducedMotion ? 'Motion: Off' : 'Motion: On'}</span>
+          </button>
+
+          <a
+            href={PROFILE.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cta"
+          >
+            <FileDown size={14} aria-hidden="true" />
+            <span>CV PDF</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
