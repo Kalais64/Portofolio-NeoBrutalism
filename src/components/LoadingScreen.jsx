@@ -58,15 +58,15 @@ export default function LoadingScreen({ onComplete }) {
 
       <div className="loader-center">
         <svg className="loader-towers" viewBox="0 0 240 150" fill="none" aria-hidden="true">
-          <line x1="12" y1="142" x2="228" y2="142" stroke="rgba(148,163,184,0.35)" strokeWidth="1" />
+          <line x1="12" y1="142" x2="228" y2="142" stroke="#1d2b53" strokeWidth="1" />
           {CUBES.map((c, i) => {
             const placed = progress >= ((i + 1) / CUBES.length) * 96;
             const { x, y } = c;
             return (
               <g key={i} className={`voxel-cube${placed ? '' : ' pending'}`}>
-                <rect x={x} y={y} width={S} height={S} fill={c.gold ? '#f59e0b' : '#3b4a63'} stroke="rgba(0,0,0,0.4)" />
-                <polygon points={`${x},${y} ${x + D},${y - D} ${x + S + D},${y - D} ${x + S},${y}`} fill={c.gold ? '#fde68a' : '#64748b'} />
-                <polygon points={`${x + S},${y} ${x + S + D},${y - D} ${x + S + D},${y + S - D} ${x + S},${y + S}`} fill={c.gold ? '#b45309' : '#1e293b'} />
+                <rect x={x} y={y} width={S} height={S} fill={c.gold ? '#ffc23d' : (i % 3 === 0 ? '#ff8a7a' : i % 3 === 1 ? '#6fdcbf' : '#8db4ff')} stroke="#1d2b53" strokeWidth="1" />
+                <polygon points={`${x},${y} ${x + D},${y - D} ${x + S + D},${y - D} ${x + S},${y}`} fill={c.gold ? '#ffe08a' : '#ffffff'} />
+                <polygon points={`${x + S},${y} ${x + S + D},${y - D} ${x + S + D},${y + S - D} ${x + S},${y + S}`} fill={c.gold ? '#d69a00' : '#1d2b53'} />
               </g>
             );
           })}

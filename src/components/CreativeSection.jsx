@@ -27,14 +27,14 @@ export default function CreativeSection({ reducedMotion }) {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <div className="mono" style={{ fontSize: '0.74rem', color: '#fbbf24', letterSpacing: '0.1em', marginBottom: 8 }}>
+            <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--coral)', fontWeight: 700, letterSpacing: '0.1em', marginBottom: 8 }}>
               <Camera size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} aria-hidden="true" />
               {CREATIVE_HIGHLIGHTS.period}
             </div>
             <h3 className="display" style={{ fontSize: '1.65rem', margin: '0 0 8px 0' }}>
               {CREATIVE_HIGHLIGHTS.role}
             </h3>
-            <p style={{ margin: '0 0 12px 0', color: '#cbd5e1', fontSize: '0.94rem', lineHeight: 1.6 }}>
+            <p style={{ margin: '0 0 12px 0', color: 'var(--ink-2)', fontSize: '0.94rem', lineHeight: 1.6 }}>
               <strong>{CREATIVE_HIGHLIGHTS.organization}</strong> — Directed operations, creative coverage, and
               cross-functional SOPs across campus-wide events, driving measurable efficiency and budget savings.
             </p>
