@@ -114,10 +114,6 @@ export default function JakartaSkylineHero({ reducedMotion, ready = true }) {
             <span className="telemetry-val">3.93 / 4.00</span>
             <span className="telemetry-lbl">Information Systems GPA</span>
           </div>
-          <div className="telemetry-item">
-            <span className="telemetry-val">120+ Team</span>
-            <span className="telemetry-lbl">Creative &amp; Tech Leadership</span>
-          </div>
         </div>
       </div>
     </section>
